@@ -18,8 +18,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 CSV = "USA5288_label17_early_post_pitch_derivative_wiener_entropy.csv"
-# plausible syllable repetition rate (Hz). Notes repeat ~every 150 ms ~= 6.7 Hz.
-RATE_BAND = (2.0, 20.0)
+# plausible syllable repetition rate (Hz). Canary syllables span a wide tempo
+# range; fast trills can exceed 30 Hz, so allow up to 50 Hz.
+RATE_BAND = (2.0, 50.0)
 
 
 def interp_nans(y):

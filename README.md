@@ -78,7 +78,8 @@ interpolate the few NaNs in `pitch_khz` and `total_power`
 ### 2. Find the syllable repetition rate from the pitch FFT
 `dominant_freq` removes the mean from the pitch contour, applies a Hann window,
 takes the real FFT, and picks the **strongest spectral peak inside the
-plausible syllable-rate band** `RATE_BAND = (2, 20) Hz`. That peak frequency
+plausible syllable-rate band** `RATE_BAND = (2, 50) Hz` (canary syllables span
+a wide tempo range; fast trills can exceed 30 Hz). That peak frequency
 `f0` is the repetition rate (≈ 6–6.6 Hz here, i.e. a ~150–167 ms period).
 
 Pitch is used for the *rate* estimate because it oscillates cleanly once per
